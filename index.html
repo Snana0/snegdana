@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Снегдана</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-aurora aurora-1"></div>
+  <div class="bg-aurora aurora-2"></div>
+  <canvas id="snowCanvas"></canvas>
+
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <header class="site-header">
+    <a href="#" class="logo-wrapper" id="logoBtn">
+      <div class="logo-icon">
+        <svg class="snowflake-svg" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+          <path d="M20 16l-4-4 4-4"></path>
+          <path d="M4 8l4 4-4 4"></path>
+          <path d="M16 4l-4 4-4-4"></path>
+          <path d="M8 20l4-4 4 4"></path>
+        </svg>
+      </div>
+      <span class="logo-text">Снегдана</span>
+    </a>
+
+    <nav class="header-nav">
+      <button class="music-toggle-btn" id="musicToggleBtn" title="Включить или выключить трек">🎧 Вайб: ВЫКЛ</button>
+      <a href="#roulette" class="nav-link" id="navRoulette">Рулетка</a>
+      <a href="#tests" class="nav-link" id="navTests">Тесты</a>
+      <a href="#games" class="nav-link" id="navGames">Мини-игры</a>
+      <a href="#oracle" class="nav-link" id="navOracle">Предсказание</a>
+      <a href="#capsule" class="nav-link" id="navCapsule">Капсула 2027</a>
+    </nav>
+  </header>
+
+  <main class="hero-section" id="homeScreen">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-badge">🧊 МУРАШКИ И ХОЛОД ПО КОЖЕ</div>
+        <h1 class="hero-title">Эстетика, от которой бегут мурашки</h1>
+        <p class="hero-subtitle">Интерактивное пространство Снегданы: ледяная рулетка, тесты, мини-игры и предсказания.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" id="openRouletteBtn">🎡 Запустить рулетку</button>
+          <button class="btn-secondary" id="openTestsBtn">❄️ Пройти тесты</button>
+        </div>
+
+        <div class="quick-cards-grid">
+          <div class="quick-card" id="quickOracleCard">
+            <span class="qc-icon">🔮</span>
+            <div class="qc-info">
+              <div class="qc-title">Оракул дня</div>
+              <div class="qc-sub">Послание на 24ч</div>
+            </div>
+          </div>
+          <div class="quick-card" id="quickCapsuleCard">
+            <span class="qc-icon">💎</span>
+            <div class="qc-info">
+              <div class="qc-title">Капсула 2027</div>
+              <div class="qc-sub">Письмо в будущее</div>
+            </div>
+          </div>
+          <div class="quick-card" id="quickGameCard">
+            <span class="qc-icon">❄️</span>
+            <div class="qc-info">
+              <div class="qc-title">Поймай снежинку</div>
+              <div class="qc-sub">Топ рекордов</div>
+            </div>
+          </div>
+          <div class="quick-card" id="quickRouletteCard">
+            <span class="qc-icon">🎡</span>
+            <div class="qc-info">
+              <div class="qc-title">Колесо выбора</div>
+              <div class="qc-sub">Решит за тебя</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="pro-visual-card video-card">
+          <div class="glow-backdrop"></div>
+          <div class="led-strip-ring"></div>
+
+          <svg class="santa-hat-svg" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hatRedGrad" x1="25" y1="15" x2="115" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff2a6d"/>
+                <stop offset="55%" stop-color="#d946ef"/>
+                <stop offset="100%" stop-color="#86198f"/>
+              </linearGradient>
+              <linearGradient id="furGrad" x1="15" y1="80" x2="135" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#f3e8ff"/>
+              </linearGradient>
+              <filter id="hatGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#ec4899" flood-opacity="0.55"/>
+              </filter>
+            </defs>
+            <g filter="url(#hatGlow)">
+              <path d="M26 92 C32 45, 72 14, 128 28 C116 42, 118 65, 134 74 C115 86, 65 96, 26 92 Z" fill="url(#hatRedGrad)" stroke="#fbcfe8" stroke-width="2"/>
+              <path d="M55 34 C72 24, 96 24, 114 30" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-linecap="round"/>
+              <rect x="14" y="80" width="116" height="26" rx="13" transform="rotate(-6 72 93)" fill="url(#furGrad)" stroke="#e879f9" stroke-width="2"/>
+              <circle cx="136" cy="74" r="15" fill="url(#furGrad)" stroke="#e879f9" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <video class="hero-video" src="vibe.mp4" autoplay loop muted playsinline></video>
+          <div class="floating-pill pill-top">❄️ Frost Vibe 2026</div>
+          <div class="floating-pill pill-bottom">✨ @noMorua</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="screen-section hidden" id="rouletteScreen">
+    <div class="glass-card">
+      <button class="back-btn" id="backFromRoulette">← На главную</button>
+      <h2 class="section-title">🎡 Ледяная рулетка</h2>
+      <p class="section-desc">Впиши имена или любые варианты (каждый с новой строки или через запятую)</p>
+      
+      <textarea id="rouletteInput" class="roulette-textarea" rows="4" placeholder="Например:
+Аня
+Максим
+Дима
+Катя"></textarea>
+      
+      <button class="btn-primary spin-btn" id="spinRouletteBtn">❄️ Крутить рулетку</button>
+
+      <div class="roulette-result-box">
+        <span class="result-label">Выбор Снегданы:</span>
+        <div class="result-value" id="rouletteResult">???</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-section hidden" id="testsScreen">
+    <div class="glass-card">
+      <button class="back-btn" id="backFromTests">← На главную</button>
+
+      <div id="testSelectBox">
+        <h2 class="section-title">❄️ Выбери тест</h2>
+        <p class="section-desc">Проверь, как хорошо ты знаешь Снегдану, или узнай свой зимний вайб</p>
+        <div class="test-select-list">
+          <button class="test-choice-card" id="startQuizKnowledgeBtn">
+            <span class="tc-emoji">👑</span>
+            <div>
+              <div class="tc-title">Насколько ты знаешь Снегдану?</div>
+              <div class="tc-desc">4 вопроса на знание фактов • Проверка ответов</div>
+            </div>
+          </button>
+          <button class="test-choice-card" id="startQuizVibeBtn">
+            <span class="tc-emoji">🧊</span>
+            <div>
+              <div class="tc-title">Какой у тебя зимний вайб?</div>
+              <div class="tc-desc">5 атмосферных вопросов • Персональный титул</div>
+            </div>
+          </button>
+        </div>
+      </div>
+      
+      <div id="testQuizBox" class="hidden">
+        <div class="test-progress" id="testProgress">Вопрос 1 из 4</div>
+        <h2 class="section-title" id="testQuestion">Загрузка вопроса...</h2>
+        <div class="test-options" id="testOptions"></div>
+      </div>
+
+      <div id="testResultBox" class="hidden">
+        <span class="result-label">Твой результат:</span>
+        <h2 class="section-title" id="testResultTitle">0 из 4</h2>
+        <p class="section-desc" id="testResultDesc"></p>
+        <button class="btn-secondary copy-oracle-btn hidden" id="copyVibeResultBtn">📋 Скопировать свой вайб</button>
+        <button class="btn-primary spin-btn" id="restartTestBtn" style="margin-top: 12px;">🔄 К выбору тестов</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-section hidden" id="gamesScreen">
+    <div class="glass-card">
+      <button class="back-btn" id="backFromGames">← На главную</button>
+      <h2 class="section-title">❄️ Поймай снежинку</h2>
+      <p class="section-desc">Впиши свой ник (выбрать можно только один раз) и кликай по снежинке 15 секунд!</p>
+
+      <div class="nickname-bar" id="nicknameBar">
+        <input type="text" id="playerNickInput" class="nick-input" maxlength="15" placeholder="Твой ник (например: Снежка)">
+        <button class="btn-secondary nick-save-btn" id="saveNickBtn">ОК</button>
+      </div>
+      <div class="current-player-label" id="currentPlayerLabel"></div>
+
+      <div class="game-stats">
+        <div class="stat-box">⏱ Время: <span id="gameTimer">15</span>с</div>
+        <div class="stat-box">✨ Очки: <span id="gameScore">0</span></div>
+      </div>
+
+      <div class="game-arena" id="gameArena">
+        <button class="target-flake hidden" id="targetFlake">❄️</button>
+        <div class="game-start-overlay" id="gameStartOverlay">
+          <button class="btn-primary" id="startGameBtn">🎮 Начать игру</button>
+        </div>
+      </div>
+
+      <div class="leaderboard-box">
+        <h3 class="leaderboard-title">🏆 Топ ловцов снежинок</h3>
+        <ul class="leaderboard-list" id="leaderboardList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-section hidden" id="oracleScreen">
+    <div class="glass-card">
+      <button class="back-btn" id="backFromOracle">← На главную</button>
+      <h2 class="section-title">🔮 Ледяной оракул</h2>
+      <p class="section-desc">Одно предсказание раз в 24 часа. Коснись шара, чтобы узнать послание на сегодня</p>
+
+      <div class="oracle-sphere-wrapper">
+        <button class="oracle-sphere" id="oracleSphereBtn">🔮</button>
+      </div>
+
+      <div class="roulette-result-box">
+        <span class="result-label">Послание Снегданы:</span>
+        <div class="oracle-text" id="oracleResultText">Нажми на шар, чтобы развеять туман...</div>
+      </div>
+
+      <button class="btn-secondary copy-oracle-btn" id="copyOracleBtn">📋 Скопировать послание</button>
+
+      <div class="oracle-cooldown hidden" id="oracleCooldownBox">
+        ⏳ Новое предсказание откроется через: <span id="oracleCountdown">24:00:00</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen-section hidden" id="capsuleScreen">
+    <div class="glass-card">
+      <button class="back-btn" id="backFromCapsule">← На главную</button>
+      <h2 class="section-title">💎 Капсула на 2027</h2>
+      <p class="section-desc">Напиши секретное желание или послание себе. Снегдана заморозит его в ледяной кристалл до 1 января 2027 года</p>
+
+      <div id="capsuleFormBox">
+        <textarea id="capsuleInput" class="roulette-textarea" rows="4" maxlength="400" placeholder="Дорогой я из 2027 года, я очень хочу, чтобы..."></textarea>
+        <button class="btn-primary spin-btn" id="sealCapsuleBtn">🧊 Запечатать в ледяной кристалл</button>
+      </div>
+
+      <div id="capsuleLockedBox" class="hidden">
+        <div class="crystal-container">
+          <div class="ice-crystal" id="iceCrystalIcon">💎</div>
+          <div class="crystal-glow"></div>
+        </div>
+        <div class="roulette-result-box">
+          <span class="result-label" id="capsuleStatusLabel">Запечатано во льду</span>
+          <div class="oracle-text" id="capsuleMessageDisplay">🔒 Послание скрыто под слоем вечного льда до 2027 года...</div>
+        </div>
+        <div class="oracle-cooldown" id="capsuleTimerBox">
+          ⏳ До разморозки осталось: <span id="capsuleCountdown">00д 00:00:00</span>
+        </div>
+        <button class="btn-primary spin-btn hidden" id="openCapsuleBtn" style="margin-top: 16px;">✨ Разбить кристалл и прочитать</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin-overlay hidden" id="adminModal">
+    <div class="glass-card admin-card">
+      <button class="admin-close-btn" id="closeAdminBtn">✕</button>
+      <div class="hero-badge">👑 РЕЖИМ СОЗДАТЕЛЯ</div>
+      <h2 class="section-title">Админ-панель Снегданы</h2>
+      <p class="section-desc" id="adminStatusText">Управление рекордами и таймерами</p>
+
+      <div class="admin-actions">
+        <button class="btn-secondary admin-btn" id="adminResetOracleBtn">🔮 Сбросить таймер оракула (24ч)</button>
+        <button class="btn-secondary admin-btn" id="adminResetNickBtn">✏️ Разблокировать мой ник</button>
+        <button class="btn-secondary admin-btn" id="adminResetCapsuleBtn">💎 Сбросить капсулу 2027</button>
+        <button class="btn-secondary admin-btn danger-btn" id="adminClearTopBtn">🗑️ Полностью очистить топ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>❄️ СНЕГДАНА • FROST VIBE 2026 • @NOMORUA • МУРАШКИ ПО КОЖЕ • ЛЕДЯНОЙ ОРАКУЛ • КАПСУЛА НА 2027 • </span>
+      <span>❄️ СНЕГДАНА • FROST VIBE 2026 • @NOMORUA • МУРАШКИ ПО КОЖЕ • ЛЕДЯНОЙ ОРАКУЛ • КАПСУЛА НА 2027 • </span>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <span class="footer-copy">❄️ © 2026 СНЕГДАНА</span>
+      <a href="https://t.me/noMorua" target="_blank" class="footer-social-btn">✈️ Ссылка на тгк</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
